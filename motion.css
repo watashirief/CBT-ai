@@ -1,0 +1,148 @@
+/* CBT AI — animasi (hanya transform & opacity agar ringan) */
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+#app { position: relative; z-index: 1; }
+
+/* ---------- Splash pembuka: zoom-out foto, judul naik per kata, kata bergeser ---------- */
+#splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #0a0b0d; overflow: hidden; cursor: pointer; animation: spOut .65s cubic-bezier(.7, 0, .2, 1) 2.75s forwards; }
+#splash.skip { animation: spOut .45s cubic-bezier(.7, 0, .2, 1) forwards; }
+.sp-img { position: absolute; inset: -4%; background: linear-gradient(rgba(8, 10, 14, .45), rgba(8, 10, 14, .88)), url(../img/upss.jpg) center/cover; animation: spZoom 3.2s cubic-bezier(.2, .7, .2, 1) both; will-change: transform; }
+.sp-c { position: relative; text-align: center; color: #fff; padding: 0 20px; }
+.sp-t { display: flex; gap: .26em; justify-content: center; font-size: clamp(3.4rem, 13vw, 8rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.sp-t span { display: block; overflow: hidden; padding-bottom: .06em; }
+.sp-t i { display: block; font-style: normal; transform: translateY(115%); animation: spUp .95s var(--ease) forwards; }
+.sp-t span:nth-child(1) i { animation-delay: .3s; }
+.sp-t span:nth-child(2) i { animation-delay: .45s; }
+.sp-r { position: relative; height: 1.7em; margin-top: 16px; font-size: clamp(1.05rem, 2.6vw, 1.5rem); font-weight: 600; color: rgba(255, 255, 255, .88); }
+.sp-r span { position: absolute; inset: 0; opacity: 0; animation: spWord .85s cubic-bezier(.4, 0, .2, 1) forwards; }
+.sp-r span:nth-child(1) { animation-delay: .9s; }
+.sp-r span:nth-child(2) { animation-delay: 1.25s; }
+.sp-r span:nth-child(3) { animation-delay: 1.6s; }
+.sp-r span:nth-child(4) { animation-delay: 1.95s; }
+.sp-sub { display: block; margin-top: 22px; font-size: .85rem; color: rgba(255, 255, 255, .6); animation: fadeIn .8s ease .7s backwards; }
+.sp-skip { position: absolute; right: 22px; bottom: 22px; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .1); color: #fff; padding: 7px 16px; border-radius: 999px; font: inherit; font-size: .82rem; cursor: pointer; backdrop-filter: blur(8px); }
+@keyframes spZoom { from { transform: scale(1.4); } to { transform: scale(1); } }
+@keyframes spUp { to { transform: none; } }
+@keyframes spWord { 0% { opacity: 0; transform: translateX(70px); } 28% { opacity: 1; transform: none; } 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(-70px); } }
+@keyframes spOut { to { opacity: 0; transform: scale(1.14); visibility: hidden; } }
+
+/* ---------- Masuk halaman login (berurutan, sekali saja) ---------- */
+.login { --d: 0s; }
+.login.first { --d: var(--first-d, 0s); }
+.login .hero { animation: heroIn 1.1s var(--ease) backwards; animation-delay: var(--d); }
+.hero::before { animation: heroZoom 24s ease-in-out infinite alternate; will-change: transform; }
+.login .hero-top { animation: dropIn .8s var(--ease) backwards; animation-delay: calc(var(--d) + .25s); }
+.login .hero .logo { animation: popScale .8s var(--ease) backwards; animation-delay: calc(var(--d) + .3s); }
+.hero h1 .wd { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.hero h1 .wd > span { display: inline-block; animation: wordUp .95s var(--ease) backwards; animation-delay: calc(var(--d) + .4s); }
+.hero h1 .wd:nth-child(2) > span { animation-delay: calc(var(--d) + .52s); }
+.login .hero p { animation: riseIn .8s var(--ease) backwards; animation-delay: calc(var(--d) + .6s); }
+.login .hero li { animation: riseIn .7s var(--ease) backwards; }
+.login .hero li:nth-child(1) { animation-delay: calc(var(--d) + .72s); }
+.login .hero li:nth-child(2) { animation-delay: calc(var(--d) + .8s); }
+.login .hero li:nth-child(3) { animation-delay: calc(var(--d) + .88s); }
+.login .hero-foot { animation: riseIn .8s var(--ease) backwards; animation-delay: calc(var(--d) + 1s); }
+.login .lcard { animation: cardIn 1s var(--ease) backwards; animation-delay: calc(var(--d) + .2s); }
+.login #lf > * { animation: riseIn .55s var(--ease) backwards; }
+.login #lf > *:nth-child(1) { animation-delay: calc(var(--d) + .55s); }
+.login #lf > *:nth-child(2) { animation-delay: calc(var(--d) + .62s); }
+.login #lf > *:nth-child(3) { animation-delay: calc(var(--d) + .69s); }
+.login #lf > *:nth-child(4) { animation-delay: calc(var(--d) + .76s); }
+@keyframes heroIn { from { opacity: 0; transform: scale(1.04); } }
+@keyframes heroZoom { to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes popScale { from { opacity: 0; transform: scale(.6) rotate(-8deg); } }
+@keyframes wordUp { from { transform: translateY(110%); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(16px); } }
+@keyframes cardIn { from { opacity: 0; transform: translateX(46px) scale(.97); } }
+@keyframes fadeIn { from { opacity: 0; } }
+
+/* progres pengisian form login */
+.lprog { display: flex; align-items: center; gap: 10px; margin: 2px 0 -2px; }
+.lprog > div { flex: 1; height: 5px; border-radius: 99px; background: var(--ln); overflow: hidden; }
+.lprog i { display: block; height: 100%; width: 100%; background: var(--ac); border-radius: 99px; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease), background .3s; }
+.lprog span { font-size: .78em; font-weight: 700; color: var(--mu); font-variant-numeric: tabular-nums; min-width: 2.4em; text-align: right; }
+.lprog.full i { background: var(--ac3); }
+.lprog.full span { color: var(--ac3); }
+.btn.big.ready { animation: readyPulse 1.6s var(--ease) 1; }
+@keyframes readyPulse { 0% { box-shadow: 0 0 0 0 rgba(10, 111, 224, .5); } 70% { box-shadow: 0 0 0 14px rgba(10, 111, 224, 0); } 100% { box-shadow: 0 0 0 0 rgba(10, 111, 224, 0); } }
+.inp-wrap { transition: transform .25s var(--ease); }
+.inp-wrap:focus-within { transform: translateY(-2px); }
+.inp-wrap svg.ic { transition: color .2s, transform .3s var(--ease); }
+.inp-wrap:focus-within svg.ic { color: var(--ac); transform: scale(1.15); }
+
+/* efek air di bawah kursor (halaman login) */
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 900; }
+
+/* ---------- Transisi antar halaman ---------- */
+.main > * { animation: none; }
+#m.pg-in > * { animation: pgIn .55s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes pgIn { from { opacity: 0; transform: translateY(14px) scale(.992); } }
+.shell.enter .side { animation: sideIn .8s var(--ease) backwards; }
+.shell.enter .main { animation: mainIn .9s var(--ease) backwards; animation-delay: .08s; }
+@keyframes sideIn { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes mainIn { from { opacity: 0; transform: scale(1.03); } }
+
+/* indikator menu yang meluncur (kontinuitas spasial) */
+.side nav { position: relative; }
+.side nav button { position: relative; z-index: 1; overflow: hidden; }
+.side nav button.on, [data-theme="dark"] .side nav button.on { background: transparent; border-color: transparent; box-shadow: none; color: var(--ac); }
+[data-theme="dark"] .side nav button.on { color: #7db6ff; }
+.nav-ind { position: absolute; left: 0; right: 0; top: 0; z-index: 0; pointer-events: none; border-radius: 14px; background: var(--sf3); border: 1px solid var(--bd); box-shadow: 0 2px 10px rgba(0, 0, 0, .08); transition: transform .55s cubic-bezier(.34, 1.35, .5, 1); }
+.side nav button svg.ic { transition: transform .3s var(--ease); }
+.side nav button:hover svg.ic { transform: translateX(2px) scale(1.08); }
+
+/* ---------- Muncul saat di-scroll ---------- */
+.rv { opacity: 0; transform: translateY(24px) scale(.985); }
+.rv-in { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease); }
+#sprog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 800; background: var(--ac); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* ---------- Respons sentuhan & hover ---------- */
+.fi, .cc, .rap, .kpi, .composer { transition: transform .28s var(--ease), box-shadow .28s ease, border-color .2s ease; }
+.fi, .cc, .rap, .composer, .cp { animation: none; }
+.fi:hover, .cc:hover, .rap:hover, .kpi:hover { transform: translateY(-2px); box-shadow: var(--sh); }
+.cc-h:active { background: var(--ln); }
+.btn, .pills button, .token, .cal-day { position: relative; overflow: hidden; }
+.cc-h { position: relative; overflow: hidden; }
+.rip { position: absolute; border-radius: 50%; background: currentColor; opacity: .2; transform: scale(0); pointer-events: none; animation: rip .6s ease-out forwards; }
+@keyframes rip { to { transform: scale(1); opacity: 0; } }
+.pills button { transition: background .25s, color .25s, transform .2s var(--ease); }
+.pills button.on { animation: pillOn .4s var(--ease); }
+@keyframes pillOn { from { transform: scale(.92); } }
+.chev { margin-left: 4px; color: var(--mu); transition: transform .35s var(--ease); flex: none; }
+.cc.open .chev { transform: rotate(180deg); }
+.cc-d { animation: ccOpen .4s var(--ease) backwards; }
+@keyframes ccOpen { from { opacity: 0; transform: translateY(-8px); } }
+.tag.ok svg.ic { animation: tick .5s var(--ease); }
+@keyframes tick { from { transform: scale(0) rotate(-40deg); } }
+input.pulse { animation: tokPulse 1s var(--ease) 1; }
+@keyframes tokPulse { 0% { box-shadow: 0 0 0 0 rgba(10, 111, 224, .55); } 100% { box-shadow: 0 0 0 16px rgba(10, 111, 224, 0); } }
+
+/* ---------- Grafik / progres / rapor ---------- */
+.ring { animation: ringIn 1.1s var(--ease) backwards; }
+@keyframes ringIn { from { --p: 0; } }
+.prog i, .stack i { transform-origin: left; animation: growX .9s var(--ease) backwards; }
+@keyframes growX { from { transform: scaleX(0); } }
+.rap:nth-child(2) { animation-delay: .05s; }
+
+/* ---------- Ujian berjalan: tiap soal masuk dari kanan ---------- */
+.shell.focus #m .card { animation: qIn .4s var(--ease) backwards; }
+@keyframes qIn { from { opacity: 0; transform: translateX(28px); } }
+.shell.focus #m video { animation: fadeIn .6s ease backwards; }
+
+/* ---------- Tampilan kelas mahasiswa ---------- */
+.cr-stat { text-align: center; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); border-radius: 18px; padding: 8px 18px; backdrop-filter: blur(8px); }
+.cr-stat b { display: block; font-size: 1.8em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cr-stat small { color: rgba(255, 255, 255, .85); }
+.join { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--sf2); border: 1px solid var(--bd); border-radius: 20px; padding: 16px 18px; margin-bottom: 14px; }
+.join > div:first-child { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; }
+.join-f { display: flex; gap: 8px; flex: 1 1 260px; align-items: center; }
+.join-f input { margin: 0; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+.due { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) { .sp-t { font-size: 4.2rem; } }
+@media (prefers-reduced-motion: reduce) {
+  #splash, #fx, .sp-img { display: none !important; }
+  .rv { opacity: 1; transform: none; }
+  .nav-ind { transition: none; }
+}
